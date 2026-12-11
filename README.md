@@ -29,6 +29,25 @@ Landing page: <https://sessionaiagent.com/sn/>
 8. Lets you add more backup RPC providers before registering
 9. Asks for your operator ETH address and runs `oxend register`
 
+## RPC providers
+
+The installer uses `https://arbitrum.drpc.org` as the primary Arbitrum One RPC,
+with `https://public.1rpc.io/arb` and
+`https://arb-mainnet.g.alchemy.com/public` as backups. It probes each endpoint
+and warns if one cannot serve log queries.
+
+Public endpoints often rate-limit Arbitrum `eth_getLogs` requests (which is what
+`oxend` uses to track staking events). If you see recurring `L2` or
+`eth_getLogs` warnings, add a provider you trust:
+
+```bash
+nano /etc/oxen/oxen.conf      # one l2-provider=https://... line per provider
+systemctl restart oxen-node
+```
+
+A tested public backup is `https://arb1.arbitrum.io/rpc`. For production, your
+own Alchemy/Infura/QuickNode URL is the most reliable option.
+
 ## After setup
 
 Finish on the staking portal: <https://stake.getsession.org/> ->
